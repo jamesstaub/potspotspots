@@ -12,6 +12,12 @@ const OUT = 'dist';
 const sheetId = (process.env.SHEET_ID || '').trim(); // empty secret = local data
 if (BASE_PATH) console.log(`base path: ${BASE_PATH}`);
 console.log(sheetId ? `data source: Google Sheet ${sheetId}` : 'data source: local data/*.json');
+// In GitHub Actions, print failures as an annotation so they show on the
+// run summary page (readable without logging in to view the full logs).
+process.on('uncaughtException', (err) => {
+  console.error(process.env.GITHUB_ACTIONS ? `::error title=Build failed::${err.message}` : err);
+  process.exit(1);
+});
 const data = sheetId ? await loadSheet(sheetId) : await loadLocal();
 
 const renderers = {
