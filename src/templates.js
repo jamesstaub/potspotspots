@@ -13,10 +13,13 @@ const paras = (text) => String(text ?? '').split(/\n\s*\n/).map((p) => `<p>${esc
 const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const isPlaceholder = (v) => !v || /^YOUR_/.test(v);
 const absUrl = (base, src) => (/^https?:\/\//.test(src) ? src : `${base}${src}`);
+// Largest available file for og:image / JSON-LD (`large` is set by lib/images.js).
+const bigSrc = (image) => image.large || image.src;
 
 function img(image, alt, { eager = false, sizes = '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw' } = {}) {
   if (!image) return `<div class="img-missing" aria-hidden="true"></div>`;
-  return `<img src="${esc(image.src)}" alt="${esc(alt)}" width="${image.width}" height="${image.height}" sizes="${sizes}" ${
+  const srcset = image.srcset ? ` srcset="${esc(image.srcset)}"` : '';
+  return `<img src="${esc(image.src)}"${srcset} alt="${esc(alt)}" width="${image.width}" height="${image.height}" sizes="${sizes}" ${
     eager ? 'fetchpriority="high"' : 'loading="lazy"'
   } decoding="async">`;
 }
@@ -34,7 +37,7 @@ function layout(data, page, { body, jsonLd, title } = {}) {
     .filter((p) => p.slug !== 'index')
     .map((p) => `<li><a href="${p.href}"${p.slug === page.slug ? ' aria-current="page"' : ''}>${esc(p.nav_label)}</a></li>`)
     .join('');
-  const ogImage = page.hero ? absUrl(base, page.hero.src) : '';
+  const ogImage = page.hero ? absUrl(base, bigSrc(page.hero)) : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -220,7 +223,7 @@ ${pageHead('Shop', page.page_title, site.shop_intro)}
           name: item.title,
           sku: item.id,
           description: item.description,
-          image: item.image ? absUrl(siteOrigin(site), item.image.src) : undefined,
+          image: item.image ? absUrl(siteOrigin(site), bigSrc(item.image)) : undefined,
           offers: {
             '@type': 'Offer',
             price: item.price,

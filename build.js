@@ -6,6 +6,7 @@
 
 import { mkdir, rm, writeFile, cp } from 'node:fs/promises';
 import { loadLocal, loadSheet, withBase, siteOrigin, BASE_PATH } from './lib/data.js';
+import { processImages } from './lib/images.js';
 import * as t from './src/templates.js';
 
 const OUT = 'dist';
@@ -34,6 +35,7 @@ await mkdir(OUT, { recursive: true });
 await cp('src/assets', `${OUT}/assets`, { recursive: true });
 await cp('src/styles.css', `${OUT}/styles.css`);
 await cp('src/main.js', `${OUT}/main.js`);
+await processImages(data); // Drive photos -> dist/images/*.webp (cached in .cache/images)
 
 for (const page of data.pages) {
   const render = renderers[page.slug];

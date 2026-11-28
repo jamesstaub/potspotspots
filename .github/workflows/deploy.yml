@@ -25,7 +25,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Converted photos, keyed by Drive file ID. A new key every run means the
+      # latest cache is always restored (restore-keys) and saved again.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/images
+          key: images-${{ github.run_id }}
+          restore-keys: images-
       - uses: actions/configure-pages@v5
         id: pages
       - name: Build site

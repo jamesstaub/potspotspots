@@ -7,9 +7,12 @@
     "serve": "node scripts/serve.js",
     "dev": "node build.js && node scripts/serve.js",
     "placeholders": "node scripts/make-placeholders.js",
-    "test": "node --test lib/"
+    "test": "node --test lib/*.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "sharp": "^0.35.5"
   }
 }

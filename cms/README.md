@@ -86,6 +86,12 @@ Run workflow**).
    `drive_image_id` cell (or `hero_drive_id` on the Pages tab).
 5. Publish changes.
 
+When the site is published, each photo is downloaded once, resized and copied onto the site
+itself, so visitors never load it from Drive. Keep sharing on **Anyone with the link** so the
+publish step can read it. Copies are remembered by file ID: to replace a photo, upload a new file
+and paste its new ID (editing or re-uploading over the same Drive file won't update the site).
+If a photo can't be read, the site still publishes and that photo is shown straight from Drive.
+
 ## Form messages
 
 Each form submission is added as a new row in the private sheet's **Inquiries** tab and you get
