@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<radialGradient id="s"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="1000" fill="#f7f7f5"/>
+<rect width="800" height="1000" fill="url(#b)"/>
+<ellipse cx="400" cy="838" rx="250" ry="26" fill="url(#s)"/>
+<path d="M340 330 Q340 300 350 280 L450 280 Q460 300 460 330 C640 400 660 700 560 780 Q480 830 400 830 Q320 830 240 780 C140 700 160 400 340 330 Z" fill="#cfc8b8"/>
+<path d="M340 330 Q340 300 350 280 L450 280 Q460 300 460 330 C640 400 660 700 560 780 Q480 830 400 830 Q320 830 240 780 C140 700 160 400 340 330 Z" fill="url(#v)"/>
+</svg>

@@ -1,0 +1,8 @@
+[
+  { "slug": "index",   "nav_label": "Home",          "active": "TRUE", "sort_order": 1, "status_mode": "open", "page_title": "Kiln & Still — Handcrafted Ceramics", "meta_description": "Minimalist stoneware vessels, tableware, and bespoke memorial urns, handmade in Portland, OR.", "hero_drive_id": "placeholder:hero-moonjar" },
+  { "slug": "shop",    "nav_label": "Shop",          "active": "TRUE", "sort_order": 2, "status_mode": "open", "page_title": "Shop Current Inventory", "meta_description": "Available small-batch ceramics ready to ship via USPS or studio pickup.", "hero_drive_id": "placeholder:bottle-ash" },
+  { "slug": "gallery", "nav_label": "Gallery",       "active": "TRUE", "sort_order": 3, "status_mode": "open", "page_title": "Archive & Exhibition Gallery", "meta_description": "Selected past works, sculptural pieces, and private commissions.", "hero_drive_id": "placeholder:cylinder-iron" },
+  { "slug": "urns",    "nav_label": "Custom Urns",   "active": "TRUE", "sort_order": 4, "status_mode": "open", "page_title": "Bespoke Ceramic Memorial Urns", "meta_description": "Dignified, handcrafted ceramic urns made to order, with consultations available.", "hero_drive_id": "placeholder:urn-sage" },
+  { "slug": "custom",  "nav_label": "Custom Orders", "active": "TRUE", "sort_order": 5, "status_mode": "open", "page_title": "Commission a Custom Piece", "meta_description": "Request bespoke tableware or architectural vessels.", "hero_drive_id": "placeholder:bowl-white" },
+  { "slug": "about",   "nav_label": "About",         "active": "TRUE", "sort_order": 6, "status_mode": "open", "page_title": "About the Artist & Studio", "meta_description": "Process, materials, and studio pickup information.", "hero_drive_id": "placeholder:cup-tenmoku" }
+]

@@ -1,0 +1,253 @@
+﻿DIY Ceramics Portfolio Design Plan
+https://gemini.google.com/app/93daed34b8a0f110
+
+
+User prompt: we're designing a DIY artist's shop/portfolio site for ceramics. pages (linked with images from landing page): - landing page - current shop inventory - order a custom URN (form to place an order or request consultation w/ example images) - custom order form - about me accept payments by paypal orders get shipped out by US mail or local pickup at the studio during this session we will iterate on the design, structure and content. we can use stock photos and lorem ipsum but make sure the template is easy to modify. we'll need a content management solution. we can start with google spreadsheets and google drive hosted content we want to host/operate this site for as cheap or free as possible it should be clean and minimalist, responsive, have good SEO, high lighthouse score. start with a few options for look and feel before we fully build it out
+Response: To keep hosting free or nearly free while hitting a near-100 Lighthouse score, the ideal architecture is a static site generator (such as Astro, Eleventy, or plain vanilla HTML/CSS/JS) hosted on Cloudflare Pages, Netlify, or GitHub Pages.
+For the Google Sheets/Drive CMS, you can publish a Google Sheet as a CSV/JSON endpoint (or fetch it at build time via a webhook) to populate inventory, while linking directly to public Google Drive image IDs (or optimizing them at build time so Lighthouse doesn't penalize unoptimized external images). PayPal Standard Checkout buttons or PayPal Commerce Platform JS SDK handle cart/payments with zero monthly fees, and Formspree or Google Forms (styled via a custom HTML form) can handle the custom order/urn consultations without a backend.
+Before writing code, here are three distinct minimalist visual directions to choose from for the look and feel:
+Option 1: Raw Earth & Brutalist Studio
+A tactile, unpolished aesthetic that puts the focus entirely on clay texture, glazes, and form.
+* Palette: Warm unbleached linen background (#F4F1EA), raw charcoal ink (#1C1B18), terracotta/iron-oxide accents (#A85432), and thin hairline borders (#D6D0C4).
+* Typography: High-contrast editorial serif for headings (e.g., Cormorant Garamond or Playfair Display) paired with a crisp technical monospace (e.g., Space Mono or IBM Plex Mono) for dimensions, glaze specs, prices, and form labels.
+* Layout & Vibe: Asymmetric grids with visible 1px grid lines, large uncropped photography, and zero drop shadows. Feels like an exhibition catalog or a physical studio price sheet.
+Option 2: Quiet Gallery (Japanese Mingei / Scandinavian)
+Ultra-clean, airy, and serene—treating every ceramic vessel and urn with the reverence of a museum piece.
+* Palette: Pure gallery white (#FFFFFF) and soft stone gray (#F7F7F5), deep slate text (#222222), and muted celadon/sage accents (#6B7F73).
+* Typography: Geometric or humanist sans-serif throughout (e.g., Plus Jakarta Sans or Inter) with generous letter-spacing and subtle weight contrast.
+* Layout & Vibe: Abundant whitespace, centered single-column storytelling on the "About" and "Custom Urn" pages, and a uniform 3-column square/4:5 grid for the inventory. Quiet, dignified, and deeply reassuring—especially suited for memorial urn consultations.
+Option 3: Warm Archival / Kinfolk Editorial
+Soft, organic, and approachable—emphasizing the human hand, the maker's story, and daily ritual.
+* Palette: Soft oat/parchment (#FAF6F0), espresso brown text (#2E2620), warm ochre/amber highlights (#C48B45), and soft clay borders (#E6DDD0).
+* Typography: Warm transitional serif (e.g., Lora or Newsreader) for body and headings, paired with a clean sans-serif (DM Sans) for UI controls, navigation, and checkout buttons.
+* Layout & Vibe: Softly rounded image corners (4px–8px), full-bleed hero imagery on the landing page with overlaid image links to the 4 sub-pages, and editorial pull-quotes interspersed between product rows.
+Proposed Technical Stack (Zero/Low Cost)
+* Frontend: Astro or Vanilla HTML/CSS/JS (zero runtime JS bloat = effortless 99–100 Lighthouse performance and instant SEO).
+* CMS: Google Sheets (columns for ID, Title, Price, Category, Status, Dimensions, Glaze, Drive_Image_ID, Description).
+* Payments & Fulfillment: PayPal JS SDK (supports dynamic shipping rate vs. $0 Local Pickup toggle right at checkout).
+* Custom Forms: Custom HTML forms posting silently to a free Google Apps Script web app (which logs inquiries straight into a second tab of your Google Sheet and emails the artist).
+Which visual direction resonates most with the artist's work, or would you like to blend elements from two of them before we map out the wireframes and Google Sheet schema?
+________________
+
+
+User prompt: - we'll do aesthetic option 2 - add a page "gallery" for works not for sale vanilla html/css tech stack sounds good, but will there be a page-load cost if we use google sheets/drive for assets/content?
+Response: Yes—there is a measurable page-load and Lighthouse cost if the browser fetches directly from Google Sheets and Google Drive on every page view, though you can eliminate almost all of it with a tiny architectural tweak.
+1. The Cost of Fetching Live in the Browser (Client-Side)
+If your vanilla HTML/JS fetches data and images straight from Google on load:
+* Google Sheets Latency & SEO: Fetching a published Google Sheet CSV takes ~400–600ms (or 2–3+ seconds if routed through a Google Apps Script web app). During that window, the shop grid is empty (hurting Largest Contentful Paint and Cumulative Layout Shift unless skeleton placeholders are sized carefully), and search engine crawlers may index an empty catalog.
+* Google Drive Image Bottlenecks: Standard [drive.google.com/uc?id=](https://drive.google.com/uc?id=)... links trigger a 302 redirect and often fail or throttle under concurrent requests. Using the direct CDN endpoint ([https://lh3.googleusercontent.com/d/](https://lh3.googleusercontent.com/d/){FILE_ID}=w800) avoids the redirect and lets you request exact widths (=w400 for thumbnails, =w1200 for detail views), but:
+   * Google Drive serves JPEGs/PNGs rather than modern AVIF/WebP formats, which Lighthouse flags under "Serve images in next-gen formats."
+   * Drive does not expose clean responsive srcset breakpoints without manually constructing multiple =w... URLs.
+2. How to Keep Google Sheets/Drive as the CMS with Zero Load Cost
+The artist still manages everything in Google Sheets and Google Drive, but instead of the visitor's browser hitting Google, a free automated build script (via GitHub Actions + Cloudflare Pages/Netlify) pulls the data and bakes static HTML:
+1. Artist edits the Google Sheet & drops photos into a Drive folder.
+2. Triggering an update: Either a scheduled nightly build (free on GitHub Actions) or a single "Publish Site" button inside the Google Sheet menu (a 10-line Google Apps Script webhook) triggers a rebuild.
+3. Build step (runs in ~15 seconds):
+   * Fetches the Google Sheet CSV.
+   * Downloads any new images from the Google Drive IDs, resizes/converts them to WebP/AVIF locally into /assets/images/, and generates static HTML pages (shop.html, gallery.html, urns.html) with baked-in schema markup (Product JSON-LD for Google Rich Results).
+4. Result: Visitors load pure static HTML and locally cached WebP images from Cloudflare's edge CDN—giving you 100/100 Lighthouse scores, instant page transitions, and full SEO indexing with zero runtime API delays.
+(Note: If you want zero build tools at all—just pure static files dropped onto a host—we can still build the vanilla HTML/JS to fetch the published CSV + [lh3.googleusercontent.com/d/](https://lh3.googleusercontent.com/d/){ID}=w800 URLs client-side with sessionStorage caching and reserved aspect-ratio containers so CLS stays 0.00.)
+Updated Site Architecture (Option 2: Quiet Gallery)
+With the Gallery page added, here is the 6-page map and how the Google Sheet controls it:
+* index.html (Landing Page): Full-bleed hero image, brief artist statement, and a clean 5-tile visual index linking to Shop, Gallery, Custom Urns, Custom Orders, and About.
+* shop.html (Current Inventory): Filterable grid (e.g., All, Vessels, Tableware, One-of-a-Kind) showing price, dimensions, glaze, and a PayPal checkout drawer/modal with USPS Mail vs. Studio Pickup ($0) selection.
+* gallery.html (Archive / Not For Sale): Museum-style exhibition grid for sold pieces, sculptural works, and private commissions—no prices or buy buttons, just title, year, clay body/glaze, and an option to "Inquire about a similar custom piece" (which pre-fills the Custom Order form).
+* urns.html (Custom Urns): Serene, dignified layout with capacity/sizing guidance (cubic inches), example gallery, and a dual-action form (Request a Consultation vs. Place a Custom Urn Deposit/Order).
+* custom.html (Custom Order Form): General commission request form (dimensions, glaze palette, timeline, reference notes).
+* about.html (About Me): Artist bio, studio process photos, firing/glaze philosophy, and studio pickup location details.
+Single Google Sheet Structure: One workbook with two tabs keeps it simple for the artist:
+1. Catalog tab: id, title, destination (shop | gallery | urn_example), status (available | sold | archived), price, shipping_weight, category, dimensions, glaze, year, drive_image_id, description
+2. Site_Copy tab: Key-value pairs for editable text blocks (hero_headline, about_bio, pickup_address, urn_lead_time) so the artist never has to touch HTML to update studio hours or lead times.
+Would you prefer the pure client-side vanilla setup (zero build step, drop files straight onto any static host) or the static-baked build setup (10-line Node script that pulls Sheets/Drive into static HTML/WebP before deploy)? Once you pick, I'll generate the first working HTML/CSS prototype for the landing page and shop/gallery layout.
+________________
+
+
+User prompt: we can use github actions and google scripts to bake content into html when the sheets are updated. our schema must include an "active" for pages and content items
+Response: Static baking via GitHub Actions + Google Apps Script is the gold standard here—zero runtime API calls, local WebP images, full SEO indexing, and 100/100 Lighthouse scores while keeping Google Sheets as the sole CMS.
+Adding an active flag to both pages and content items lets the artist temporarily hide sold-out seasonal categories, pause custom orders when their kiln queue is full, or draft new pieces in the sheet without exposing unfinished entries.
+1. The Google Sheet Schema (3 Tabs)
+Keeping the spreadsheet strictly structured makes both the artist's workflow and the build script effortless:
+Tab 1: Pages (Controls Navigation, Page Visibility & SEO)
+
+
+slug
+	nav_label
+	active
+	sort_order
+	page_title
+	meta_description
+	hero_drive_id
+	index
+	Home
+	TRUE
+	1
+	Studio Name — Handcrafted Ceramics
+	Minimalist stoneware vessels, tableware, and bespoke memorial urns.
+	1aBcD...
+	shop
+	Shop
+	TRUE
+	2
+	Shop Current Inventory
+	Available small-batch ceramics ready to ship via USPS or studio pickup.
+	1eFgH...
+	gallery
+	Gallery
+	TRUE
+	3
+	Archive & Exhibition Gallery
+	Selected past works, sculptural pieces, and private commissions.
+	1iJkL...
+	urns
+	Custom Urns
+	TRUE
+	4
+	Bespoke Ceramic Memorial Urns
+	Dignified, handcrafted ceramic urns made to order.
+	1mNoP...
+	custom
+	Custom Orders
+	TRUE
+	5
+	Commission a Custom Piece
+	Request bespoke tableware or architectural vessels.
+	1qRsT...
+	about
+	About
+	TRUE
+	6
+	About the Artist & Studio
+	Process, materials, and studio pickup information.
+	1uVwX...
+	How active works here: If the artist sets custom or shop to FALSE, the build script omits that page from the header navigation, removes its tile from the landing page grid, and excludes it from sitemap.xml (or renders a clean "Commissions Currently Closed" notice if status_mode is set).
+Tab 2: Items (Controls Shop Inventory, Gallery Pieces & Urn Examples)
+
+
+id
+	active
+	destination
+	status
+	sort_order
+	title
+	price
+	usps_shipping
+	category
+	dimensions
+	glaze
+	year
+	drive_image_id
+	description
+	VES-01
+	TRUE
+	shop
+	available
+	1
+	Ash Glaze Moon Jar
+	240
+	22
+	Vessels
+	8" H × 7.5" W
+	Wood Ash & Celadon
+	2026
+	1xYz...
+	Wheel-thrown speckled stoneware...
+	TAB-04
+	TRUE
+	shop
+	sold
+	2
+	Pour-Over Dripper Set
+	85
+	14
+	Tableware
+	5.5" H × 4.5" W
+	Raw Satin White
+	2026
+	1aBc...
+	Includes fluted cone and server...
+	ARC-12
+	TRUE
+	gallery
+	archived
+	1
+	Monolith Vessel III
+	``
+	``
+	Sculptural
+	16" H × 9" W
+	Iron Oxide Wash
+	2025
+	1dEf...
+	Exhibited at Autumn Craft Show...
+	URN-02
+	TRUE
+	urn_example
+	reference
+	1
+	Quiet Meadow Urn (200 cu in)
+	380
+	25
+	Standard Urn
+	9.5" H × 6.5" W
+	Matted Sage
+	2026
+	1gHi...
+	Fitted cork-sealed lid, holds full adult ashes...
+	VES-09
+	FALSE
+	shop
+	draft
+	99
+	Untitled Ribbed Bowl
+	110
+	15
+	Tableware
+	3" H × 8" W
+	Testing Glaze
+	2026
+	``
+	Work in progress...
+	Tab 3: Site_Copy (Editable Text & Settings)
+
+
+key
+	active
+	value
+	studio_name
+	TRUE
+	KILN & STILL
+	landing_statement
+	TRUE
+	Quiet stoneware forms thrown by hand, fired in small batches, and built to live with over decades.
+	pickup_location
+	TRUE
+	Concordia Studio — Portland, OR (Exact address provided upon order confirmation)
+	urn_lead_time
+	TRUE
+	Current lead time for custom urns: 4–6 weeks.
+	paypal_client_id
+	TRUE
+	YOUR_LIVE_PAYPAL_CLIENT_ID
+	form_endpoint_url
+	TRUE
+	[https://script.google.com/macros/s/.../exec](https://script.google.com/macros/s/.../exec)
+	2. The Automated Publishing Pipeline (Apps Script + GitHub Actions)
+1. In Google Sheets (Extensions > Apps Script):
+   * Adds a custom menu item in the sheet toolbar: Website > Publish Changes.
+   * Clicking it fires a POST request (repository_dispatch) to the GitHub API with a Fine-Grained Personal Access Token stored securely in Apps Script's PropertiesService.
+2. In GitHub Actions (.github/workflows/build.yml):
+   * Triggers on repository_dispatch (or manual run).
+   * Runs a lightweight Node.js build script (build.js with sharp for WebP conversion):
+      1. Fetches the 3 public CSV export URLs from the Google Sheet.
+      2. Filters out any row where active !== 'TRUE'.
+      3. Downloads each drive_image_id from [https://lh3.googleusercontent.com/d/](https://lh3.googleusercontent.com/d/){ID}=w1600, converts it into responsive local WebP files (400w, 800w, 1200w), and caches them so unchanged images aren't re-downloaded.
+      4. Injects the data into clean vanilla HTML templates, generates sitemap.xml and robots.txt, and deploys /dist to Cloudflare Pages (free, unlimited bandwidth).
+3. Next Step: Interactive Prototype of Option 2 (Quiet Gallery)
+Before we write the build.js scraper and Apps Script bridge, let's lock in the HTML/CSS visual system and page layouts using placeholder stock photography and lorem ipsum so you can inspect the typography, spacing, responsiveness, and interactive components (like the PayPal USPS vs. Local Pickup toggle and the Custom Urn consultation/order switcher).
+Would you like me to generate an interactive multi-page preview of the Quiet Gallery design system right now (covering the Landing Page, Shop with USPS/Pickup checkout toggle, Gallery, Custom Urn form, Custom Order form, and About page) so we can iterate on the look and feel?
+________________
+
+
+User prompt: yes
+Response: Normally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
+________________

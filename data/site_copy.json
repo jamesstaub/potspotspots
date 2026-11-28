@@ -1,0 +1,21 @@
+[
+  { "key": "studio_name",          "active": "TRUE", "value": "Kiln & Still" },
+  { "key": "site_url",             "active": "TRUE", "value": "https://example.com" },
+  { "key": "landing_statement",    "active": "TRUE", "value": "Quiet stoneware forms thrown by hand, fired in small batches, and made to live with for decades." },
+  { "key": "shop_intro",           "active": "TRUE", "value": "Pieces ready to ship by USPS, or to pick up at the studio for free." },
+  { "key": "gallery_intro",        "active": "TRUE", "value": "Past work, sculptural pieces and private commissions. None of these are for sale, but any of them can be a starting point for a custom piece." },
+  { "key": "urns_intro",           "active": "TRUE", "value": "Each urn is made by hand for one person. We can talk first, with no obligation, or you can place an order with a deposit right away." },
+  { "key": "urn_lead_time",        "active": "TRUE", "value": "Current lead time for custom urns: 4–6 weeks." },
+  { "key": "urn_deposit",          "active": "TRUE", "value": "A 50% deposit begins work on your urn. The balance is due before shipping or pickup." },
+  { "key": "custom_intro",         "active": "TRUE", "value": "Tableware for a restaurant, a set for your home, a vessel for a particular place. Tell me what you have in mind." },
+  { "key": "custom_lead_time",     "active": "TRUE", "value": "Commissions are currently booking 6–8 weeks out." },
+  { "key": "closed_message",       "active": "TRUE", "value": "Commissions are closed while the kiln queue is full. Please check back soon." },
+  { "key": "about_heading",        "active": "TRUE", "value": "Made slowly, by hand." },
+  { "key": "about_bio",            "active": "TRUE", "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.\n\nNullam quis risus eget urna mollis ornare vel eu leo. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla." },
+  { "key": "about_process",        "active": "TRUE", "value": "Every piece is thrown or hand-built from a local stoneware clay body, bisque fired, glazed with recipes mixed in the studio, and fired to cone 10. Aenean lacinia bibendum nulla sed consectetur." },
+  { "key": "pickup_location",      "active": "TRUE", "value": "Concordia Studio — Portland, OR (exact address sent with your order confirmation)" },
+  { "key": "studio_hours",         "active": "TRUE", "value": "Pickup by appointment, Thursday–Saturday" },
+  { "key": "instagram_url",        "active": "TRUE", "value": "https://instagram.com/" },
+  { "key": "paypal_client_id",     "active": "TRUE", "value": "YOUR_PAYPAL_CLIENT_ID" },
+  { "key": "form_endpoint_url",    "active": "TRUE", "value": "YOUR_APPS_SCRIPT_URL" }
+]

@@ -1,0 +1,22 @@
+key,active,value
+studio_name,TRUE,Kiln & Still
+site_url,TRUE,https://example.com
+landing_statement,TRUE,"Quiet stoneware forms thrown by hand, fired in small batches, and made to live with for decades."
+shop_intro,TRUE,"Pieces ready to ship by USPS, or to pick up at the studio for free."
+gallery_intro,TRUE,"Past work, sculptural pieces and private commissions. None of these are for sale, but any of them can be a starting point for a custom piece."
+urns_intro,TRUE,"Each urn is made by hand for one person. We can talk first, with no obligation, or you can place an order with a deposit right away."
+urn_lead_time,TRUE,Current lead time for custom urns: 4–6 weeks.
+urn_deposit,TRUE,A 50% deposit begins work on your urn. The balance is due before shipping or pickup.
+custom_intro,TRUE,"Tableware for a restaurant, a set for your home, a vessel for a particular place. Tell me what you have in mind."
+custom_lead_time,TRUE,Commissions are currently booking 6–8 weeks out.
+closed_message,TRUE,Commissions are closed while the kiln queue is full. Please check back soon.
+about_heading,TRUE,"Made slowly, by hand."
+about_bio,TRUE,"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+
+Nullam quis risus eget urna mollis ornare vel eu leo. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla."
+about_process,TRUE,"Every piece is thrown or hand-built from a local stoneware clay body, bisque fired, glazed with recipes mixed in the studio, and fired to cone 10. Aenean lacinia bibendum nulla sed consectetur."
+pickup_location,TRUE,"Concordia Studio — Portland, OR (exact address sent with your order confirmation)"
+studio_hours,TRUE,"Pickup by appointment, Thursday–Saturday"
+instagram_url,TRUE,https://instagram.com/
+paypal_client_id,TRUE,YOUR_PAYPAL_CLIENT_ID
+form_endpoint_url,TRUE,YOUR_APPS_SCRIPT_URL

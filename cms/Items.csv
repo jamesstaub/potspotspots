@@ -1,0 +1,15 @@
+id,active,destination,status,sort_order,title,price,usps_shipping,category,dimensions,glaze,year,drive_image_id,description
+VES-01,TRUE,shop,available,1,Ash Glaze Moon Jar,240,22,Vessels,"8"" H × 7.5"" W",Wood Ash & Celadon,2026,placeholder:hero-moonjar,"Wheel-thrown speckled stoneware, joined at the belly in the traditional two-part method. Lorem ipsum dolor sit amet."
+VES-03,TRUE,shop,available,2,Tall Ash Bottle,160,18,Vessels,"11"" H × 4"" W",Pale Ash,2026,placeholder:bottle-ash,A narrow-necked bottle for a single stem. Consectetur adipiscing elit.
+TAB-04,TRUE,shop,sold,3,Pour-Over Dripper Set,85,14,Tableware,"5.5"" H × 4.5"" W",Raw Satin White,2026,placeholder:bowl-white,Includes fluted cone and server. Sed do eiusmod tempor.
+TAB-06,TRUE,shop,available,4,Tenmoku Tea Cup,42,9,Tableware,"3"" H × 3.5"" W",Tenmoku,2026,placeholder:cup-tenmoku,Iron-rich glaze breaking to amber at the rim. Ut enim ad minim veniam.
+OOK-02,TRUE,shop,available,5,Charcoal Cylinder Vase,195,20,One-of-a-Kind,"10"" H × 5"" W",Matte Charcoal,2026,placeholder:cylinder-charcoal,Slab-built with a softly faceted surface. Quis nostrud exercitation.
+TAB-07,TRUE,shop,available,6,Celadon Serving Bowl,120,16,Tableware,"4"" H × 10"" W",Celadon,2026,placeholder:bowl-celadon,"A wide, shallow bowl for shared meals. Duis aute irure dolor."
+VES-09,FALSE,shop,draft,99,Untitled Ribbed Bowl,110,15,Tableware,"3"" H × 8"" W",Testing Glaze,2026,,"Work in progress (inactive, so it is never published)."
+ARC-12,TRUE,gallery,archived,1,Monolith Vessel III,,,Sculptural,"16"" H × 9"" W",Iron Oxide Wash,2025,placeholder:cylinder-iron,Exhibited at Autumn Craft Show. Excepteur sint occaecat.
+ARC-08,TRUE,gallery,archived,2,Pair of Ash Bottles,,,Vessels,"13"" H × 4"" W",Wood Ash,2025,placeholder:bottle-ash,Private commission. Cupidatat non proident.
+ARC-05,TRUE,gallery,archived,3,Large Moon Jar,,,Vessels,"15"" H × 14"" W",Celadon,2024,placeholder:hero-moonjar,Sunt in culpa qui officia deserunt.
+ARC-03,TRUE,gallery,archived,4,Tea Service for Eight,,,Tableware,Various,Tenmoku,2024,placeholder:cup-tenmoku,Restaurant commission. Mollit anim id est laborum.
+URN-01,TRUE,urn_example,reference,1,Keepsake Urn (25 cu in),140,12,Keepsake,"4.5"" H × 4"" W",Pale Ash,2026,placeholder:urn-ash,For sharing a portion of ashes among family members.
+URN-02,TRUE,urn_example,reference,2,Quiet Meadow Urn (200 cu in),380,25,Standard Urn,"9.5"" H × 6.5"" W",Matte Sage,2026,placeholder:urn-sage,"Fitted, cork-sealed lid. Holds full adult ashes."
+URN-03,TRUE,urn_example,reference,3,Companion Urn (400 cu in),560,32,Companion,"12"" H × 8"" W",Matte Charcoal,2026,placeholder:urn-charcoal,"Sized for two, with a wide threaded lid."

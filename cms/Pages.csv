@@ -1,0 +1,7 @@
+slug,nav_label,active,sort_order,status_mode,page_title,meta_description,hero_drive_id
+index,Home,TRUE,1,open,Kiln & Still — Handcrafted Ceramics,"Minimalist stoneware vessels, tableware, and bespoke memorial urns, handmade in Portland, OR.",placeholder:hero-moonjar
+shop,Shop,TRUE,2,open,Shop Current Inventory,Available small-batch ceramics ready to ship via USPS or studio pickup.,placeholder:bottle-ash
+gallery,Gallery,TRUE,3,open,Archive & Exhibition Gallery,"Selected past works, sculptural pieces, and private commissions.",placeholder:cylinder-iron
+urns,Custom Urns,TRUE,4,open,Bespoke Ceramic Memorial Urns,"Dignified, handcrafted ceramic urns made to order, with consultations available.",placeholder:urn-sage
+custom,Custom Orders,TRUE,5,open,Commission a Custom Piece,Request bespoke tableware or architectural vessels.,placeholder:bowl-white
+about,About,TRUE,6,open,About the Artist & Studio,"Process, materials, and studio pickup information.",placeholder:cup-tenmoku
